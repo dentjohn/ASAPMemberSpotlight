@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submission Received — ASAP Member Spotlight</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep:  #0D2340;
+    --navy-mid:   #142B4A;
+    --gold:       #C9A84C;
+    --gold-light: #E8C97A;
+    --silver:     #D0D8E4;
+    --muted:      #6A8AB0;
+    --divider:    #2A4570;
+    --white:      #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy-deep);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .card {
+    background: var(--navy-mid);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 56px 64px;
+    max-width: 540px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(201,168,76,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .check-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 28px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  h1 span { color: var(--gold); }
+
+  .divider {
+    width: 50px; height: 2px;
+    background: var(--gold);
+    opacity: 0.5;
+    margin: 0 auto 20px;
+  }
+
+  p {
+    font-size: 15px;
+    color: var(--silver);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  p strong { color: var(--gold-light); font-weight: 500; }
+
+  .next-steps {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    text-align: left;
+  }
+  .next-steps-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .next-steps ul {
+    list-style: none;
+    padding: 0;
+  }
+  .next-steps li {
+    font-size: 13px;
+    color: var(--silver);
+    line-height: 1.6;
+    padding: 3px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .next-steps li::before {
+    content: "→";
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .brand {
+    margin-top: 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--divider);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="check-ring">✓</div>
+  <div class="eyebrow">Member Spotlight</div>
+  <h1>Profile <span>Received!</span></h1>
+  <div class="divider"></div>
+
+  <p>
+    Your spotlight profile has been submitted successfully. The ASAP team will review your answers and use them to build your featured slide.
+  </p>
+
+  <div class="next-steps">
+    <div class="next-steps-label">What happens next</div>
+    <ul>
+      <li>John will receive your submission by email with all your answers</li>
+      <li>Your photo and profile will be used to populate the spotlight slide template</li>
+      <li>Your slide will be featured at an upcoming monthly ASAP meeting</li>
+      <li>Watch for a calendar invite or confirmation from the ASAP team</li>
+    </ul>
+  </div>
+
+  <p class="footer-note">
+    Questions? Reach out to <strong>john@asap-invests.com</strong>
+  </p>
+</div>
+
+<div class="brand">Ariel Savannah Angel Partners</div>
+
+</body>
+</html>

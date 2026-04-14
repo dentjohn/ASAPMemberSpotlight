@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASAP Member Spotlight — Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep:  #0D2340;
+    --navy-mid:   #142B4A;
+    --navy-light: #1E3A5F;
+    --navy-card:  #1A3254;
+    --gold:       #C9A84C;
+    --gold-light: #E8C97A;
+    --silver:     #D0D8E4;
+    --muted:      #6A8AB0;
+    --divider:    #2A4570;
+    --white:      #FFFFFF;
+    --error:      #E05252;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy-deep);
+    color: var(--white);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    background: var(--navy-mid);
+    border-bottom: 3px solid var(--gold);
+    padding: 40px 40px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.09) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .header-title span { color: var(--gold); }
+  .header-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+  .header-divider {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 18px auto 0;
+    opacity: 0.6;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Intro card ── */
+  .intro-card {
+    background: var(--navy-card);
+    border: 1px solid var(--divider);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 36px 0 32px;
+    font-size: 14px;
+    color: var(--silver);
+    line-height: 1.7;
+  }
+  .intro-card strong { color: var(--gold-light); }
+
+  /* ── Section label ── */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  /* ── Form groups ── */
+  .form-group { margin-bottom: 28px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    background: var(--navy-card);
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+    appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+  input.error, textarea.error { border-color: var(--error) !important; }
+  input::placeholder, textarea::placeholder { color: var(--muted); font-style: italic; }
+  textarea { min-height: 90px; }
+
+  .field-error {
+    font-size: 11px;
+    color: var(--error);
+    margin-top: 5px;
+    display: none;
+  }
+  .field-error.show { display: block; }
+
+  /* ── Two-col grid ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ── Photo upload ── */
+  .photo-zone {
+    border: 2px dashed var(--divider);
+    border-radius: 6px;
+    background: var(--navy-card);
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-zone:hover { border-color: var(--gold); background: rgba(201,168,76,0.03); }
+  .photo-zone.has-photo { border-style: solid; border-color: var(--gold); }
+  .photo-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
+  }
+  .upload-icon {
+    font-size: 28px; margin-bottom: 10px;
+  }
+  .upload-text { font-size: 13px; color: var(--silver); line-height: 1.5; }
+  .upload-text strong { color: var(--gold-light); }
+  .upload-text small { color: var(--muted); font-size: 11px; display: block; margin-top: 4px; }
+
+  /* preview */
+  .photo-preview-area { display: none; flex-direction: column; align-items: center; gap: 8px; }
+  .photo-zone.has-photo .photo-preview-area { display: flex; }
+  .photo-zone.has-photo .upload-icon,
+  .photo-zone.has-photo .upload-text { display: none; }
+  #photoPreviewImg {
+    width: 120px; height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+  }
+  .preview-filename { font-size: 12px; color: var(--gold-light); font-weight: 500; }
+  .preview-change { font-size: 11px; color: var(--muted); cursor: pointer; }
+  .preview-change:hover { color: var(--gold); }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    height: 3px;
+    background: var(--divider);
+    border-radius: 2px;
+    margin: 32px 0 28px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ── Honeypot ── */
+  .hp { position: absolute; left: -9999px; opacity: 0; }
+
+  /* ── Submit ── */
+  .submit-area { margin-top: 36px; }
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    padding: 18px 24px;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-submit:hover { background: var(--gold-light); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-submit .spinner {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2px solid var(--navy-deep);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-text { opacity: 0.5; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .submit-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* ── Required marker ── */
+  .req { color: var(--gold); }
+
+  /* ── Footer ── */
+  .page-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    border-top: 1px solid var(--divider);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 520px) {
+    .two-col { grid-template-columns: 1fr; }
+    .header-title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-eyebrow">Ariel Savannah Angel Partners</div>
+  <div class="header-title">Member <span>Spotlight</span></div>
+  <div class="header-sub">Monthly Meeting Profile — Member Survey</div>
+  <div class="header-divider"></div>
+</div>
+
+<div class="container">
+
+  <div class="intro-card">
+    Thank you for participating in the <strong>ASAP Member Spotlight</strong> program. Your profile will be featured on a single slide at an upcoming monthly meeting. Please complete all fields and upload a recent photo — this takes about <strong>3 minutes</strong>.
+  </div>
+
+  <!--
+    Netlify Forms: the `netlify` attribute and `data-netlify-honeypot` are all
+    that's required. Netlify intercepts this POST on deploy and handles storage +
+    email notification. Set up the notification email in:
+    Netlify Dashboard → Your Site → Forms → [form name] → Form notifications
+    Point it at: john@asap-invests.com
+  -->
+  <form
+    id="spotlightForm"
+    name="member-spotlight"
+    method="POST"
+    enctype="multipart/form-data"
+    netlify
+    data-netlify-honeypot="bot-field"
+    action="/success"
+    novalidate
+  >
+    <!-- Required hidden input for Netlify -->
+    <input type="hidden" name="form-name" value="member-spotlight">
+
+    <!-- Honeypot spam trap (invisible to humans) -->
+    <div class="hp" aria-hidden="true">
+      <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <!-- ── Section 1: About You ── -->
+    <div class="section-label">About You</div>
+
+    <div class="form-group">
+      <label for="memberName">Full Name <span class="req">*</span></label>
+      <input type="text" id="memberName" name="memberName" placeholder="e.g. John Smith" autocomplete="name">
+      <div class="field-error" id="err-memberName">Please enter your full name.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="memberEmail">Your Email Address <span class="req">*</span></label>
+      <div class="field-hint">So we can follow up if needed — not displayed on the slide.</div>
+      <input type="email" id="memberEmail" name="memberEmail" placeholder="you@example.com" autocomplete="email">
+      <div class="field-error" id="err-memberEmail">Please enter a valid email address.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Hometown / Location <span class="req">*</span></label>
+      <div class="field-hint">City, State — or wherever you call home</div>
+      <input type="text" id="location" name="location" placeholder="e.g. Savannah, GA">
+      <div class="field-error" id="err-location">Please enter your location.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="hobbies">Hobbies &amp; Interests <span class="req">*</span></label>
+      <div class="field-hint">A short list or a couple of sentences. What do you love outside of work?</div>
+      <textarea id="hobbies" name="hobbies" placeholder="e.g. Golf, fine wine, travel, woodworking, fly fishing…"></textarea>
+      <div class="field-error" id="err-hobbies">Please share a few hobbies or interests.</div>
+    </div>
+
+    <!-- ── Section 2: ASAP Membership ── -->
+    <div class="section-label" style="margin-top:36px;">Your ASAP Membership</div>
+
+    <div class="two-col">
+      <div class="form-group">
+        <label for="yearJoined">Year Joined ASAP <span class="req">*</span></label>
+        <input type="number" id="yearJoined" name="yearJoined" placeholder="e.g. 2019" min="2010" max="2030">
+        <div class="field-error" id="err-yearJoined">Please enter the year you joined.</div>
+      </div>
+      <div class="form-group">
+        <label for="yearsCalc">Years as Member</label>
+        <input type="text" id="yearsCalc" name="yearsCalc" readonly tabindex="-1"
+          style="background:rgba(13,35,64,0.5); color:var(--muted); cursor:default;">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="loveAbout">What Do You Love About ASAP? <span class="req">*</span></label>
+      <div class="field-hint">1–2 sentences. The people, deal flow, learning, mission — whatever resonates.</div>
+      <textarea id="loveAbout" name="loveAbout" style="min-height:110px;"
+        placeholder="e.g. I love the collaborative energy and quality of deal flow — every meeting brings a new learning opportunity…"></textarea>
+      <div class="field-error" id="err-loveAbout">Please share what you love about ASAP.</div>
+    </div>
+
+    <!-- ── Section 3: Photo ── -->
+    <div class="section-label" style="margin-top:36px;">Your Photo</div>
+
+    <div class="form-group">
+      <label>Headshot / Recent Photo <span class="req">*</span></label>
+      <div class="field-hint">A clear, friendly headshot works best. JPG or PNG, at least 400×400px recommended.</div>
+      <div class="photo-zone" id="photoZone">
+        <input type="file" id="photoInput" name="photo" accept="image/jpeg,image/png,image/webp"
+          onchange="handlePhoto(this)">
+        <div class="upload-icon">📷</div>
+        <div class="upload-text">
+          <strong>Click to upload your photo</strong><br>
+          or drag and drop here
+          <small>JPG, PNG, or WEBP · Max 10 MB</small>
+        </div>
+        <div class="photo-preview-area">
+          <img id="photoPreviewImg" src="" alt="Photo preview">
+          <div class="preview-filename" id="previewFilename"></div>
+          <div class="preview-change">Click to change photo</div>
+        </div>
+      </div>
+      <div class="field-error" id="err-photo">Please upload a photo.</div>
+    </div>
+
+    <!-- ── Progress ── -->
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- ── Submit ── -->
+    <div class="submit-area">
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <div class="spinner"></div>
+        <span class="btn-text">Submit My Spotlight Profile →</span>
+      </button>
+      <div class="submit-note">
+        Your answers will be sent directly to the ASAP team — no email client needed.
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<div class="page-footer">
+  <p>Ariel Savannah Angel Partners · Member Spotlight Program · Confidential</p>
+</div>
+
+<script>
+  // ── Auto-calc years ─────────────────────────────────────────────
+  const yearInput = document.getElementById('yearJoined');
+  yearInput.addEventListener('input', function () {
+    const yr = parseInt(this.value, 10);
+    const now = new Date().getFullYear();
+    const yearsEl = document.getElementById('yearsCalc');
+    if (yr >= 2000 && yr <= now) {
+      const diff = now - yr;
+      yearsEl.value = diff === 0 ? 'Less than 1 year' : diff + (diff === 1 ? ' year' : ' years');
+    } else {
+      yearsEl.value = '';
+    }
+    updateProgress();
+  });
+
+  // ── Photo preview ───────────────────────────────────────────────
+  let hasPhoto = false;
+  function handlePhoto(input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Photo must be under 10 MB. Please choose a smaller file.');
+      input.value = '';
+      return;
+    }
+    hasPhoto = true;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      document.getElementById('photoPreviewImg').src = e.target.result;
+      document.getElementById('previewFilename').textContent = file.name;
+      document.getElementById('photoZone').classList.add('has-photo');
+      clearError('photo');
+      updateProgress();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ── Progress bar ────────────────────────────────────────────────
+  const trackedFields = ['memberName','memberEmail','location','hobbies','yearJoined','loveAbout'];
+  function updateProgress() {
+    let filled = trackedFields.filter(id => {
+      const el = document.getElementById(id);
+      return el && el.value.trim().length > 0;
+    }).length;
+    if (hasPhoto) filled++;
+    const pct = Math.round((filled / (trackedFields.length + 1)) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+  trackedFields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateProgress);
+  });
+
+  // ── Validation ──────────────────────────────────────────────────
+  function showError(id, show) {
+    const errEl = document.getElementById('err-' + id);
+    const inp   = document.getElementById(id) || document.getElementById('photoZone');
+    if (errEl) errEl.classList.toggle('show', show);
+    if (inp && id !== 'photo') inp.classList.toggle('error', show);
+  }
+  function clearError(id) { showError(id, false); }
+
+  function validate() {
+    let valid = true;
+    const required = ['memberName','memberEmail','location','hobbies','yearJoined','loveAbout'];
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      const empty = !el || !el.value.trim();
+      if (id === 'memberEmail' && !empty) {
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+        showError(id, !ok);
+        if (!ok) valid = false;
+      } else {
+        showError(id, empty);
+        if (empty) valid = false;
+      }
+    });
+    if (!hasPhoto) { showError('photo', true); valid = false; }
+    return valid;
+  }
+
+  // Clear errors on input
+  ['memberName','memberEmail','location','hobbies','yearJoined','loveAbout'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => clearError(id));
+  });
+
+  // ── Submit handler ──────────────────────────────────────────────
+  document.getElementById('spotlightForm').addEventListener('submit', function (e) {
+    if (!validate()) {
+      e.preventDefault();
+      // Scroll to first error
+      const firstErr = document.querySelector('.field-error.show');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    // Show loading state (form will actually submit to Netlify)
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
